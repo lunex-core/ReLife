@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ReLife: The Realm Between</title><link rel="stylesheet" href="style.css"><script src="game.js" defer></script></head>
-<body><header><div><h1>✧ ReLife</h1><p>The Realm Between</p></div><button id="journalButton">Skill journal</button></header>
-<main><section class="sanctuary"><span class="eyebrow">STARTING SANCTUARY</span><h2 id="locationTitle">The Realm Between</h2><p id="locationDescription">A peaceful sanctuary connecting five worlds.</p>
-<div class="guide"><div class="guide-icon">🦊</div><div><strong>Your guide</strong><p id="guideText"></p></div></div>
-<div id="worlds" class="portal-grid"></div><section id="worldView" hidden><h3 id="worldHeading"></h3><p id="worldIntro"></p><button id="questButton">Start beginner quest</button><button id="returnButton">Return to Realm Between</button></section></section></main>
-<dialog id="preview"><h2 id="previewTitle"></h2><p id="previewText"></p><button id="enterButton">Enter world ✧</button><button id="cancelButton">Cancel</button></dialog>
-<dialog id="journal"><h2>Skill journal</h2><div id="journalContent"></div><button id="closeJournal">Close journal</button></dialog><div id="teleport" aria-hidden="true"><span>✧ Travelling through the portal ✧</span></div></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReLife: The Realm Between</title><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="game.js"></script></head>
+<body><header><div><h1>✧ ReLife</h1><p>The Realm Between</p></div><nav><button id="home">Sanctuary</button><button id="profile">Character</button><button id="journal">Journal &amp; saves</button></nav></header>
+<main><section class="status"><span id="avatarIcon"></span><div><strong id="playerName"></strong><div id="level"></div><progress id="xpbar" max="100" value="0"></progress></div><div id="stats"></div></section>
+<section class="panel"><span class="eyebrow" id="eyebrow">STARTING SANCTUARY</span><h2 id="locationTitle"></h2><p id="locationDescription"></p><div class="guide"><span id="guideIcon"></span><div><strong id="guideName"></strong><p id="guideText"></p></div><button id="guideHelp">Ask guide</button></div><div id="view"></div></section>
+<p class="foot">ReLife • Personal learning prototype • Saves on this browser only</p></main>
+<dialog id="modal"><div id="modalBody"></div><button id="closeModal">Close</button></dialog><div id="toast" role="status" aria-live="polite"></div></body></html>

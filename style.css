@@ -27,3 +27,26 @@ dialog button,#worldView button {margin:5px 3px}
 @keyframes travel {0%,100% {opacity:0} 35%,65% {opacity:1}}
 [hidden] {display:none !important}
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+
+header nav,.actions {display:flex;flex-wrap:wrap;gap:8px}
+header {gap:12px;flex-wrap:wrap}
+.status {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:16px;background:#fffaf3e8;border-radius:18px;border:1px solid #d9c8ed}
+#avatarIcon,#guideIcon {font-size:36px}
+#stats {margin-left:auto;font-size:14px}
+progress {width:160px;accent-color:var(--purple)}
+.guide {flex-wrap:wrap}
+.guide > div {flex:1;min-width:150px}
+.portal small {display:block;margin-top:8px;font-size:14px}
+.portal {text-align:left;font-weight:bold;font-size:19px}
+.quest-list {display:grid;gap:12px;margin-top:20px}
+.quest {padding:16px;background:#f4ecfb;border:1px solid #d9c8ed;border-radius:14px}
+.quest p {line-height:1.5}
+.actions,.answers {margin:16px 0}
+.answers {display:grid;gap:8px}
+button:disabled {opacity:.55;cursor:not-allowed}
+button[aria-pressed=true] {outline:3px solid #b98acb;outline-offset:2px}
+input,textarea {font:inherit;color:var(--ink);max-width:100%;padding:10px;border:1px solid #bda7d4;border-radius:8px;background:white}
+textarea {width:100%}
+dialog {max-height:85vh;overflow:auto}
+#toast:not(:empty) {position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#302440;color:white;border-radius:12px;z-index:20}
+.foot {font-size:13px;color:#665674;text-align:center}
