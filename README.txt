@@ -1,5 +1,3 @@
-ReLife: The Realm Between — Phase 2
-Upload index.html, style.css, game.js and data.js to the root of your GitHub repository. Keep your existing .github/workflows/static.yml. GitHub Pages deploys on commit.
-Five worlds, 15 beginner quests, free exploration and chapter paths, selectable avatar and guide, XP, levels, inventory, journal, local saves and backup import/export.
-Difficulty changes question order based on performance. This is a starter set, not a full curriculum. Guide help is preset, not AI.
-Saves are local to this browser and device. Export a backup to transfer progress. No cloud account or sync. Do not put private information in the public repository. Journal notes and backup files are not encrypted.
+ReLife: The Realm Between — Phase 3
+Upload index.html, style.css, data.js, game.js, expedition.js and README.txt to the repository root. Keep .github/workflows/static.yml.
+Phase 3 adds optional daily real-world expeditions with reflections and completion tracking. They reset on the next local day. Expedition data is stored in browser localStorage separately from the main save and is not included in the Phase 2 export. No cloud sync or accounts. Main quest progress remains in the existing save key.
