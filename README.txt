@@ -1,3 +1,4 @@
-ReLife: The Realm Between — Phase 3
-Upload index.html, style.css, data.js, game.js, expedition.js and README.txt to the repository root. Keep .github/workflows/static.yml.
-Phase 3 adds optional daily real-world expeditions with reflections and completion tracking. They reset on the next local day. Expedition data is stored in browser localStorage separately from the main save and is not included in the Phase 2 export. No cloud sync or accounts. Main quest progress remains in the existing save key.
+ReLife Phase 4 — Interactive map
+Upload all files to the repository root. Keep .github/workflows/static.yml.
+New: realm-map.js and realm-map.css. Existing save keys unchanged.
+Map themes are original CSS/vector interpretations of the supplied visual references, not embedded reference images. Theme selection is saved locally. Reduced motion follows device settings.

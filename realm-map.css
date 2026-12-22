@@ -1,0 +1,17 @@
+/* Phase 4 original map styles */
+.realm-atlas{position:relative;aspect-ratio:800/420;min-height:280px;overflow:hidden;border:2px solid #a7b9a5;border-radius:24px;margin:14px 0 22px;background:#c9deca;isolation:isolate}
+.realm-atlas svg{position:absolute;inset:0;width:100%;height:100%}
+.map-portal{position:absolute;transform:translate(-50%,-50%);max-width:28%;width:160px;padding:8px 5px!important;border:2px solid #fff9!important;border-radius:18px!important;background:var(--portal)!important;color:#302440!important;box-shadow:0 4px 14px #344d4140;animation:portal-glow 3s ease-in-out infinite;font-size:clamp(10px,1.5vw,15px)!important}
+.map-portal small,.location-nodes small{display:block;font-size:.75em;font-weight:normal}
+.map-center{position:absolute;left:50%;top:50%;transform:translate(-50%,22px);font-size:11px;background:#fffaf3e8;border-radius:10px;padding:3px 7px;color:#47355b}
+.realm-settings{display:flex;justify-content:flex-end;margin:8px 0}.realm-settings select{font:inherit;color:inherit;padding:6px;border:1px solid #a89ab5;border-radius:8px;background:#fffaf3}
+.location-map{padding:16px;border:1px solid #c9b9d9;border-radius:16px;margin:12px 0}.location-nodes{display:flex;flex-wrap:wrap;gap:8px}.location-nodes button{flex:1;min-width:120px}
+@keyframes portal-glow{50%{box-shadow:0 0 18px #fff9,0 4px 14px #344d4140}}
+[data-realm-theme="pixel"] .realm-atlas,[data-realm-theme="pixel"] .map-portal,[data-realm-theme="pixel"] .location-map{border-radius:2px!important;border:3px solid #655c70!important;box-shadow:4px 4px #655c70}
+[data-realm-theme="pixel"] .realm-atlas svg{shape-rendering:crispEdges}
+[data-realm-theme="parchment"] .realm-atlas svg{filter:sepia(.65) saturate(.65)}
+[data-realm-theme="parchment"] .map-portal{background:#f2e1b9!important;border-color:#947f63!important}
+[data-realm-theme="starlight"] .realm-atlas svg{filter:brightness(.55) hue-rotate(55deg)}
+[data-realm-theme="starlight"] .map-portal{box-shadow:0 0 18px #d4c2ff}
+@media(max-width:550px){.realm-atlas{min-height:260px}.map-portal{width:29%;padding:5px 2px!important}.map-center{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.map-portal{animation:none}}
