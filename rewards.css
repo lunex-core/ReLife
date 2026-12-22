@@ -1,0 +1,1 @@
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7rem;margin:1rem 0}.reward-card{border:1px solid #9c8db2;border-radius:12px;padding:.8rem;background:rgba(170,145,200,.12)}.reward-card p{margin:.4rem 0}.reward-card small{font-weight:600}
