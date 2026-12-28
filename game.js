@@ -27,7 +27,7 @@ function home(){
  world=null;active=null;mode="explore";header("The Realm Between","A sanctuary connecting five worlds.","STARTING SANCTUARY");
  say("Choose a portal to explore freely, or follow the chapter path in each world.");
  const grid=el("div",undefined,"portal-grid");
- worlds.forEach(w=>{const b=btn(w.symbol+"  "+w.name,()=>enter(w));b.className="portal";b.style.background=w.color;b.append(el("small",w.skills),el("small",Object.keys(state.completed).filter(k=>k.startsWith(w.id+"-")).length+"/3 quests"));grid.append(b);});$("view").append(grid);status();
+ worlds.forEach(w=>{const b=btn(w.symbol+"  "+w.name,()=>enter(w));b.className="portal";b.style.background=w.color;b.append(el("small",w.skills),el("small",Object.keys(state.completed).filter(k=>k.startsWith(w.id+"-")).length+"/3 quests"));grid.append(b);});$("view").append(grid,btn("Open the World Atlas  ✧",worldsScreen));status();
 }
 function enter(w){world=w;state.visited[w.id]=true;save();showWorld();}
 function showWorld(){
@@ -73,11 +73,23 @@ function finish(){
  $("view").append(btn("Back to world",showWorld),btn("Sanctuary",home));active=null;
 }
 function profile(){
- const body=modal("Character & guide");body.append(el("p","Choose a name, avatar and guide."));
- const input=el("input");input.value=state.name;input.maxLength=32;input.setAttribute("aria-label","Character name");body.append(input);
- let a=state.avatar,g=state.guide;
- body.append(el("h3","Avatar"));const av=el("div",undefined,"actions");avatars.forEach((v,i)=>{const b=btn(v,()=>{a=i;Array.from(av.children).forEach((x,j)=>x.setAttribute("aria-pressed",String(j===a)));});b.setAttribute("aria-pressed",String(i===a));av.append(b);});body.append(av,el("h3","Guide"));
- const gs=el("div",undefined,"actions");guides.forEach((v,i)=>{const b=btn(v.join(" "),()=>{g=i;Array.from(gs.children).forEach((x,j)=>x.setAttribute("aria-pressed",String(j===g)));});b.setAttribute("aria-pressed",String(i===g));gs.append(b);});body.append(gs,btn("Save character",()=>{state.name=input.value.trim()||"Traveler";state.avatar=a;state.guide=g;save();$("modal").close();toast("Character saved");}));
+ world=null;active=null;header("Aveline · Character Profile","Your journey, your look, your companion.","CHARACTER SANCTUARY");
+ say("Every choice shapes your journey. Customize Aveline and care for the companion who travels beside her.");
+ const wrap=el("div",undefined,"character-screen");
+ const left=el("section",undefined,"character-art-card");
+ const portrait=el("div",undefined,"character-portrait");const portraitImg=el("img");portraitImg.src="assets/aveline-lumi.webp";portraitImg.alt="Aveline and her companion Lumi";portrait.append(portraitImg);left.append(el("div","✿  CHARACTER PORTRAIT","eyebrow"),portrait,el("h3",state.name||"Aveline"),el("p","The Dreamer · Level "+(1+Math.floor(state.xp/100))));
+ const outfits=["Meadow traveler","Sky academy","Moonlit scholar","Forest keeper","Starlight wanderer"];
+ let selected=Number.isInteger(state.outfit)?state.outfit:0;
+ const outfitRow=el("div",undefined,"outfit-row");
+ outfits.forEach((name,i)=>{const b=btn(["🌼","💠","🌙","🍃","✨"][i]+" "+name,()=>{selected=i;state.outfit=i;save();Array.from(outfitRow.children).forEach((x,j)=>x.setAttribute("aria-pressed",String(j===i)));toast("Outfit selected");});b.setAttribute("aria-pressed",String(i===selected));outfitRow.append(b);});
+ left.append(el("h3","Outfit collection"),outfitRow);
+ const right=el("section",undefined,"character-details");
+ const stats=el("div",undefined,"character-stats");
+ [["Level",1+Math.floor(state.xp/100)],["Experience",state.xp+" XP"],["Quests",Object.keys(state.completed).length+" / 15"],["Worlds visited",Object.keys(state.visited).filter(k=>state.visited[k]).length+" / 5"]].forEach(([k,v])=>{const card=el("div",undefined,"stat-card");card.append(el("small",k),el("strong",String(v)));stats.append(card);});
+ right.append(el("h3","Stats overview"),stats,el("h3","Companion · Lumi"));
+ const companion=el("div",undefined,"companion-card");companion.append(el("span","🐈","companion-portrait"),el("div","Lumi · Your little companion","companion-name"),el("p","A curious friend who follows you between worlds."));
+ const bond=el("div",undefined,"bond-meter");bond.append(el("span","Bond"),el("progress",undefined));bond.lastChild.max=100;bond.lastChild.value=Math.min(100,25+Object.keys(state.completed).length*5);companion.append(bond);right.append(companion);
+ const actions=el("div",undefined,"actions");actions.append(btn("Edit character name",()=>{const body=modal("Rename your character");const input=el("input");input.value=state.name;input.maxLength=32;input.setAttribute("aria-label","Character name");body.append(input,btn("Save name",()=>{state.name=input.value.trim()||"Traveler";save();$("modal").close();profile();toast("Character updated");}));}),btn("Return to sanctuary",home));right.append(actions);wrap.append(left,right);$("view").append(wrap);status();
 }
 function journal(){
  const body=modal("Journal & saves");body.append(el("p","Progress is saved in this browser. Export a backup to transfer it to another device."));
@@ -97,6 +109,6 @@ function journal(){
  }catch(e){toast("Invalid ReLife save file");}file.value="";};body.append(file);
  body.append(btn("Reset progress",()=>{if(confirm("Delete all local progress and notes? Export a backup first.")){state=fresh();save();$("modal").close();home();}}));
 }
-$("home").onclick=home;$("profile").onclick=profile;$("journal").onclick=journal;$("closeModal").onclick=()=>$("modal").close();
+$("home").onclick=home;$("worldsNav").onclick=worldsScreen;$("profile").onclick=profile;$("journal").onclick=journal;$("closeModal").onclick=()=>$("modal").close();
 $("guideHelp").onclick=()=>{const body=modal("Ask your guide");body.append(el("p","Choose a topic for a quick explanation."));body.append(btn("How to play",()=>{$("modal").close();say("Choose a world, start a quest, read the lesson and answer the checks. Earn XP for new completions.");}),btn("How saves work",()=>{$("modal").close();say("Progress stays in this browser. Use Journal & saves to export a backup.");}),btn("How chapters work",()=>{$("modal").close();say("Chapter path unlocks quests in order; free explore lets you choose any quest.");}));};
 home();
