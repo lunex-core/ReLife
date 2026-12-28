@@ -1,10 +1,10 @@
-const CACHE = 'relife-static-v1';
+const CACHE = 'relife-static-v3';
 const CORE = [
   './', './index.html', './style.css', './data.js', './game.js',
   './phase11.js', './world-selection.css', './expedition.js',
   './realm-map.css', './realm-map.js', './guide-chat.css', './guide-chat.js',
   './cloud.js', './rewards.css', './rewards.js', './learning-paths.css',
-  './learning-paths.js', './adventure.css', './adventure.js',
+  './learning-paths.js', './adventure.css', './adventure.js', './living-world.css', './living-world.js',
   './manifest.webmanifest', './assets/aveline-lumi.webp', './assets/everlight-plaza.webp', './assets/app-icon.webp'
 ];
 self.addEventListener('install', event => {

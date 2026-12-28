@@ -69,3 +69,9 @@ ReLife/
     ├── aveline-customization-reference.png
     └── everlight-city-reference.png
 ```
+
+## Living World Systems update
+
+The **Enter World ✧** navigation button opens an immersive, playable scene. Move Aveline with WASD or the arrow keys (or the on-screen directional controls), approach the residents and landmarks, then press **E · Interact**. Click a landmark to approach it. The update includes branching resident conversations, persistent trust and story stages, a shared inventory/XP reward loop, a community noticeboard, discoveries, a daily festival event, and a story journal. Progress is stored with the existing local ReLife save in this browser.
+
+This is a lightweight 2D browser RPG scene using the included Everlight Plaza artwork as its environment, not a full 3D engine or online multiplayer world. The five realm selector currently changes resident/story content while reusing the available plaza illustration; additional unique realm art can be integrated in a later asset pass.
